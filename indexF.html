@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Student Utility</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f1f3f7;
+}
+
+.header {
+    padding: 30px 60px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-icon {
+    width: 48px;
+    height: 48px;
+    background: #1e2e5a;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-text p {
+    margin: 4px 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+
+.container {
+    padding: 30px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.icon-blue {
+    width: 42px;
+    height: 42px;
+    background: #1e2e5a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.icon-orange {
+    width: 42px;
+    height: 42px;
+    background: #f59e0b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.card-title h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 18px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    background: #1e2e5a;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #314b8a;
+}
+
+.reset-btn {
+    width: 55px;
+    background: #e5e7eb;
+    color: #333;
+}
+
+
+.result {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+
+@media(max-width: 900px){
+    .container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="header-icon">📘</div>
+    <div class="header-text">
+        <h1>Smart Student Utility</h1>
+        <p>A multi-feature web application</p>
+    </div>
+</div>
+
+<div class="container">
+
+
+<div class="card">
+    <div class="card-title">
+        <div class="icon-blue">🎓</div>
+        <h2>Student Grade Calculator</h2>
+    </div>
+
+    <label>Student Name</label>
+    <input type="text" id="name" placeholder="Enter student name">
+
+    <div class="subject-grid">
+        <div>
+            <label>Subject1</label>
+            <input type="number" id="s1" placeholder="0-100">
+        </div>
+        <div>
+            <label>Subject2</label>
+            <input type="number" id="s2" placeholder="0-100">
+        </div>
+        <div>
+            <label>Subject3</label>
+            <input type="number" id="s3" placeholder="0-100">
+        </div>
+        <div>
+            <label>Subject4</label>
+            <input type="number" id="s4" placeholder="0-100">
+        </div>
+        <div>
+            <label>Subject5</label>
+            <input type="number" id="s5" placeholder="0-100">
+        </div>
+        <div>
+            <label>Subject6</label>
+            <input type="number" id="s6" placeholder="0-100">
+        </div>
+    </div>
+
+    <div class="button-row">
+        <button onclick="calculateGrade()">Calculate Grade</button>
+        <button class="reset-btn" onclick="location.reload()">⟳</button>
+    </div>
+
+    <div class="result" id="gradeResult"></div>
+</div>
+
+
+<div class="card">
+    <div class="card-title">
+        <div class="icon-orange">🔁</div>
+        <h2>Palindrome Checker</h2>
+    </div>
+
+    <label>Enter a word</label>
+    <input type="text" id="palInput" placeholder="e.g. madam">
+
+    <div class="button-row">
+        <button onclick="checkPalindrome()">Check</button>
+        <button class="reset-btn" onclick="palInput.value=''">⟳</button>
+    </div>
+
+    <div class="result" id="palResult"></div>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <div class="icon-blue">#</div>
+        <h2>Number Analyzer</h2>
+    </div>
+
+    <label>Enter a number</label>
+    <input type="number" id="numInput" placeholder="e.g. 42">
+
+    <div class="button-row">
+        <button onclick="analyzeNumber()">Analyze</button>
+        <button class="reset-btn" onclick="numInput.value=''">⟳</button>
+    </div>
+
+    <div class="result" id="numResult"></div>
+</div>
+
+
+<div class="card">
+    <div class="card-title">
+        <div class="icon-orange">🔒</div>
+        <h2>Simple Login Validation</h2>
+    </div>
+
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <div class="button-row">
+        <button onclick="validateLogin()">Login</button>
+        <button class="reset-btn" onclick="location.reload()">⟳</button>
+    </div>
+
+    <div class="result" id="loginResult"></div>
+</div>
+
+</div>
+
+<footer>
+Smart Student Utility Web App — Built with HTML, CSS & JavaScript
+</footer>
+
+<script>
+
+function calculateGrade(){
+    let marks=[+s1.value,+s2.value,+s3.value,+s4.value,+s5.value];
+    let total=0;
+    for(let i=0;i<marks.length;i++) total+=marks[i];
+    let avg=total/5;
+    let grade;
+
+    if(avg>=90) grade="A+";
+    else if(avg>=75) grade="A";
+    else if(avg>=60) grade="B";
+    else if(avg>=50) grade="C";
+    else grade="Fail";
+
+    gradeResult.innerHTML=
+    "Total: "+total+
+    "<br>Average: "+avg.toFixed(2)+
+    "<br>Grade: "+grade;
+}
+
+function checkPalindrome(){
+    let word=palInput.value;
+    let rev="";
+    for(let i=word.length-1;i>=0;i--) rev+=word[i];
+    palResult.innerHTML=(word===rev)?"Palindrome ✅":"Not Palindrome ❌";
+}
+
+function analyzeNumber(){
+    let num=+numInput.value;
+    let res=(num%2===0?"Even":"Odd")+"<br>";
+    res+=(num>0?"Positive":num<0?"Negative":"Zero");
+    numResult.innerHTML=res;
+}
+
+function validateLogin(){
+    loginResult.innerHTML=
+    (username.value==="admin"&&password.value==="12345")
+    ?"Login Successful ✅":"Invalid Credentials ❌";
+}
+
+</script>
+
+</body>
+</html>
